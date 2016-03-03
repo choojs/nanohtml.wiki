@@ -35,3 +35,27 @@ var element = bel`<ul>
 
 document.body.appendChild(element)
 ```
+
+### Attributes and Events
+
+Attributes and event handlers can be added to elements in a natural way:
+
+```js
+var button = bel`<button classs="primary" onclick=${function (e) {
+  alert('button was clicked!')
+}}>click me</button>`
+```
+
+### Styling Elements
+
+Specifying a `style` attribute will set the inline style in a Content Security Policy friendly way, using [dom-css](https://github.com/mattdesl/dom-css):
+
+```js
+var css = {
+  backgroundColor: 'red',
+  transform: 'rotate(90deg)'
+}
+var element = bel`<div style=${css}>Hello!</div>`
+```
+
+It will even vendor prefix style properties that need it, like `transform`!

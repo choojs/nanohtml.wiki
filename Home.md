@@ -114,8 +114,11 @@ When an event occurs and/or your data needs to change, send up an action:
 
 ```js
 var bears = ['grizzly', 'polar', 'brown']
+
+// First render a list of bears without any selected
 var element = render(bears, 'No Bear Selected')
 
+// We pass down all the values needed to render
 function render (bears, selectedBear) {
   return bel`<ul>
     <li><strong>${selectedBear}</strong></li>
@@ -125,10 +128,13 @@ function render (bears, selectedBear) {
   </ul>`
 }
 
+// When a bear is selected, we update the element with the newly selected bear
 function selectBear (bear) {
   element.update(render(bears, bear))
 }
 
+// This button doesn't need to know about the above, it focuses on doing one thing
+// In fact, it should move out and live on it's own
 function button (label, onselected) {
   return bel`<button onclick=${function () {
     onselected(label)

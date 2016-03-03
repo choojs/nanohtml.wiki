@@ -160,3 +160,22 @@ var svg = `<svg width="100" height="100" viewBox="0 0 100 100">
 https://github.com/shama/bel/issues/1
 
 #### Onload / Onunload
+
+There are times you need to know when your element has been inserted or removed from the DOM. Such as when attaching outside event handlers:
+
+```js
+var modal = render(true)
+
+function render (opened) {
+  if (!opened) return ''
+  return bel`<div class="modal" onload=${function () {
+    document.addEventListener('mousedown', clickedOutsideModal)
+  }} onunload=${function () {
+    document.removeEventListener('mousedown', clickedOutsideModal)
+  }}>Hello!</div>`
+}
+
+function clickedOutsideModal () {
+  modal.update(render(false))
+}
+```

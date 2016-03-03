@@ -141,3 +141,22 @@ function button (label, onselected) {
   }}>${label}</button>`
 }
 ```
+
+### Coming Soon
+
+These are some planned features to hopefully be implemented soon:
+
+#### SVG
+
+SVG elements require a namespace and need a little bit of special handling. Eventually the goal is to handle them seamlessly like any other HTML tag:
+
+```js
+var r = 50
+var svg = `<svg width="100" height="100" viewBox="0 0 100 100">
+  <circle r="${r}" cx="${r/2}" cy="${r/2}" fill="red" />
+</svg>`
+```
+
+https://github.com/shama/bel/issues/1
+
+#### Onload / Onunload

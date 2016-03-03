@@ -142,6 +142,30 @@ function button (label, onselected) {
 }
 ```
 
+### Elements On [npmjs.com](https://www.npmjs.com/)
+
+A primary goal of this project is to make it easy to compose and publish standalone elements to npm.
+
+The end user doesn't even need to know they are using `bel`. They can use the element like any other native element:
+
+```js
+var breadcrumb = require('breadcrumb-element')
+document.querySelector('.app').appendChild(breadcrumb([1, 2, 3]))
+```
+
+Or if they are using `bel`, elements integrate naturally:
+
+```js
+var bel = require('bel')
+var breadcrumb = require('breadcrumb-element')
+var table = require('./lib/table.js')
+
+var app = bel`<div class="app">
+  ${breadcrumb([1, 2, 3])}
+  ${table()}
+</div>`
+```
+
 ### Coming Soon
 
 These are some planned features to hopefully be implemented soon:

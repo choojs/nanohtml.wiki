@@ -87,3 +87,24 @@ var element = render('hello')
 element.update(render('changed!'))
 ```
 
+### Scaling
+
+As your element grows more complex, simply move that portion to another function and keep passing the data down:
+
+```js
+var bears = ['grizzly', 'polar']
+var element = render(bears)
+
+function render (bears) {
+  return bel`<ul>
+    ${bears.map(function (bear) {
+      return bel`<li>${button(bear)}</li>`
+    })
+  </ul>`
+}
+
+function button (label) {
+  return bel`<button>${label}</button>`
+}
+```
+

@@ -142,6 +142,25 @@ function button (label, onselected) {
 }
 ```
 
+### More Complex Actions
+
+If an element emits many actions, you can still handle them all through a single interface:
+
+```js
+function button (label, action) {
+  return bel`<button onclick=${function () {
+    action('clicked', label)
+  }} oncontextmenu=${function (e) {
+    e.preventDefault()
+    action('menu', e.target)
+  }}>${label}</button>`
+}
+
+var element = button('click me', function (name, item) {
+  console.log('do ' + name + ' action')
+})
+```
+
 ### Elements On [npmjs.com](https://www.npmjs.com/)
 
 A primary goal of this project is to make it easy to compose and publish standalone elements to npm.

@@ -99,7 +99,7 @@ function render (bears) {
   return bel`<ul>
     ${bears.map(function (bear) {
       return bel`<li>${button(bear)}</li>`
-    })
+    })}
   </ul>`
 }
 

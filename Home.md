@@ -180,4 +180,6 @@ function clickedOutsideModal () {
 }
 ```
 
+The above example opens a modal/popover/contextmenu and then we can check if a click occurs outside of the element to know when to hide the modal.
+
 https://github.com/shama/bel/issues/5

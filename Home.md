@@ -41,7 +41,7 @@ document.body.appendChild(element)
 Attributes and event handlers can be added to elements in a natural way:
 
 ```js
-var button = bel`<button classs="primary" onclick=${function (e) {
+var button = bel`<button class="primary" onclick=${function (e) {
   alert('button was clicked!')
 }}>click me</button>`
 ```

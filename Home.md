@@ -171,6 +171,8 @@ var app = bel`<div class="app">
 </div>`
 ```
 
+[List of Elements on npm](https://github.com/shama/bel/wiki/Elements-On-npm)
+
 ### Coming Soon
 
 These are some planned features to hopefully be implemented soon:

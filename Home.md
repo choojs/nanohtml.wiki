@@ -133,8 +133,8 @@ function selectBear (bear) {
   element.update(render(bears, bear))
 }
 
-// This button doesn't need to know about the above,
-// this element focuses on doing one thing, being a button
+// This button doesn't need to know about the above code
+// This element focuses on doing one thing, being a button
 function button (label, onselected) {
   return bel`<button onclick=${function () {
     onselected(label)

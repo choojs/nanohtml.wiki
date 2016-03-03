@@ -6,7 +6,7 @@ Because `bel` creates native DOM elements, they run standalone. No need to const
 
 `bel` uses [tagged template strings](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) to compose elements. They are part of the JavaScript language and are available in modern browsers. There are build tools (like [hyperxify](https://www.npmjs.com/package/hyperxify)) to compile for older browser targets.
 
-### Create an Element
+### Compose an Element
 
 ```js
 // Require bel
@@ -16,5 +16,22 @@ var bel = require('bel')
 var element = bel`<div>Hello!</div>`
 
 // Add to the page
+document.body.appendChild(element)
+```
+
+### Compose Multiple Elements
+
+With template strings, anything between the curly braces `${}` is JavaScript:
+
+```js
+var bel = require('bel')
+
+var bears = ['grizzly', 'polar', 'brown']
+var element = bel`<ul>
+  ${bears.map(function (bear) {
+    return bel`<li>${bear}</li>`
+  })}
+</ul>`
+
 document.body.appendChild(element)
 ```

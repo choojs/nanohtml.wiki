@@ -160,7 +160,12 @@ var bel = require('bel')
 var breadcrumb = require('breadcrumb-element')
 var table = require('./lib/table.js')
 
+// Even compatible with elements not created using bel
+var nonBelElement = document.createElement('h3')
+nonBelElement.textContent = 'Hello!'
+
 var app = bel`<div class="app">
+  ${nonBelElement}
   ${breadcrumb([1, 2, 3])}
   ${table()}
 </div>`

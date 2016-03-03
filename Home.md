@@ -179,3 +179,5 @@ function clickedOutsideModal () {
   modal.update(render(false))
 }
 ```
+
+https://github.com/shama/bel/issues/5

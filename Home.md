@@ -134,7 +134,7 @@ function selectBear (bear) {
 }
 
 // This button doesn't need to know about the above,
-// this element focuses on doing one thing
+// this element focuses on doing one thing, being a button
 function button (label, onselected) {
   return bel`<button onclick=${function () {
     onselected(label)

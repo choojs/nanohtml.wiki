@@ -92,7 +92,7 @@ element.update(render('changed!'))
 As your element grows more complex, simply move that portion to another function and keep passing the data down:
 
 ```js
-var bears = ['grizzly', 'polar']
+var bears = ['grizzly', 'polar', 'brown']
 var element = render(bears)
 
 function render (bears) {
@@ -108,3 +108,30 @@ function button (label) {
 }
 ```
 
+### Actions Up
+
+When an event occurs and/or your data needs to change, send up an action:
+
+```js
+var bears = ['grizzly', 'polar', 'brown']
+var element = render(bears, 'No Bear Selected')
+
+function render (bears, selectedBear) {
+  return bel`<ul>
+    <li><strong>${selectedBear}</strong></li>
+    ${bears.map(function (bear) {
+      return bel`<li>${button(bear, selectBear)}</li>`
+    })}
+  </ul>`
+}
+
+function selectBear (bear) {
+  element.update(render(bears, bear))
+}
+
+function button (label, onselected) {
+  return bel`<button onclick=${function () {
+    onselected(label)
+  }}>${label}</button>`
+}
+```

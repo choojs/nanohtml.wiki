@@ -4,7 +4,7 @@ Because `bel` creates native DOM elements, they run standalone. No need to const
 
 ### Tagged Template Strings
 
-`bel` uses [tagged template strings](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) to compose elements. They are part of the JavaScript language and are available in modern browsers. There are build tools (like [hyperxify](https://www.npmjs.com/package/hyperxify)) to compile for older browser targets.
+`bel` uses [tagged template strings](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) to compose elements. They are part of the JavaScript language and are available in modern browsers. There are build tools to compile for older browser targets.
 
 ### Compose an Element
 

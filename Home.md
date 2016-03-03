@@ -59,3 +59,31 @@ var element = bel`<div style=${css}>Hello!</div>`
 ```
 
 It will even vendor prefix style properties that need it, like `transform`!
+
+### Updating an Element
+
+When your element has changed, call it's `.update()` function to replace the element with a new one using DOM diffing:
+
+```js
+var element = bel`<div>hello</div>`
+
+// ... later ...
+
+element.update(bel`<div>changed!</div>`)
+```
+
+### Data Down
+
+Any time the data changes, re-render your element with the new data:
+
+```js
+function render (msg) {
+  return bel`<div>${msg}</div>`
+}
+var element = render('hello')
+
+// ... later ...
+
+element.update(render('changed!'))
+```
+

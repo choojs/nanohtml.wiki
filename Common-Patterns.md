@@ -17,7 +17,7 @@ module.exports = function (onsubmit) {
 }
 ```
 
-### Onload / Onunload
+### On Load / Unload
 
 There are times you need to know when your element has been inserted or removed from the DOM. Such as when attaching outside event handlers. [on-load](https://github.com/shama/on-load) is a library to handle those events with HTML elements:
 

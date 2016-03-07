@@ -163,6 +163,15 @@ var element = button('click me', function (name, item) {
 })
 ```
 
+### SVG
+
+```js
+var r = 50
+var svg = `<svg width="100" height="100" viewBox="0 0 100 100">
+  <circle r="${r}" cx="${r/2}" cy="${r/2}" fill="red" />
+</svg>`
+```
+
 ### Elements On [npmjs.com](https://www.npmjs.com/)
 
 A primary goal of this project is to make it easy to compose and publish standalone elements to npm.
@@ -194,37 +203,30 @@ var app = bel`<div class="app">
 
 [List of Elements on npm](https://github.com/shama/bel/wiki/Elements-On-npm)
 
-### Coming Soon
 
-These are some planned features to hopefully be implemented soon:
+### Onload / Onunload
 
-#### SVG
+There are times you need to know when your element has been inserted or removed from the DOM. Such as when attaching outside event handlers. There is a library to handle those events with HTML elements:
 
-SVG elements require a namespace and need a little bit of special handling. Eventually the goal is to handle them seamlessly like any other HTML tag:
-
-```js
-var r = 50
-var svg = `<svg width="100" height="100" viewBox="0 0 100 100">
-  <circle r="${r}" cx="${r/2}" cy="${r/2}" fill="red" />
-</svg>`
+```shell
+npm install on-load --save
 ```
 
-https://github.com/shama/bel/issues/1
-
-#### Onload / Onunload
-
-There are times you need to know when your element has been inserted or removed from the DOM. Such as when attaching outside event handlers:
-
 ```js
+var bel = require('bel')
+var onload = require('on-load')
+
 var modal = render(true)
 
 function render (opened) {
   if (!opened) return ''
-  return bel`<div class="modal" onload=${function () {
+  var element = bel`<div class="modal">Hello!</div>`
+  onload(element, function () {
     document.addEventListener('mousedown', clickedOutsideModal)
-  }} onunload=${function () {
+  }, function () {
     document.removeEventListener('mousedown', clickedOutsideModal)
-  }}>Hello!</div>`
+  }) 
+  return element
 }
 
 function clickedOutsideModal () {

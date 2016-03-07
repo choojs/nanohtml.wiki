@@ -202,38 +202,3 @@ var app = bel`<div class="app">
 ```
 
 [List of Elements on npm](https://github.com/shama/bel/wiki/Elements-On-npm)
-
-
-### Onload / Onunload
-
-There are times you need to know when your element has been inserted or removed from the DOM. Such as when attaching outside event handlers. There is a library to handle those events with HTML elements:
-
-```shell
-npm install on-load --save
-```
-
-```js
-var bel = require('bel')
-var onload = require('on-load')
-
-var modal = render(true)
-
-function render (opened) {
-  if (!opened) return ''
-  var element = bel`<div class="modal">Hello!</div>`
-  onload(element, function () {
-    document.addEventListener('mousedown', clickedOutsideModal)
-  }, function () {
-    document.removeEventListener('mousedown', clickedOutsideModal)
-  }) 
-  return element
-}
-
-function clickedOutsideModal () {
-  modal.update(render(false))
-}
-```
-
-The above example opens a modal/popover/contextmenu and then we can check if a click occurs outside of the element to know when to hide the modal.
-
-https://github.com/shama/bel/issues/5

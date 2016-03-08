@@ -6,3 +6,4 @@ Here are some elements that have been created with `bel`:
 * [breadcrumb-element](https://www.npmjs.com/package/breadcrumb-element)
 * [fs-explorer](https://github.com/shama/fs-explorer)
 * [csv-viewer](https://github.com/shama/csv-viewer)
+* [filepicker-element](https://github.com/shama/filepicker-element)

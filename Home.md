@@ -48,30 +48,17 @@ var button = bel`<button class="primary" onclick=${function (e) {
 }}>click me</button>`
 ```
 
-### Styling Elements
-
-Specifying a `style` attribute will set the inline style in a Content Security Policy friendly way, using [dom-css](https://github.com/mattdesl/dom-css):
-
-```js
-var css = {
-  backgroundColor: 'red',
-  transform: 'rotate(90deg)'
-}
-var element = bel`<div style=${css}>Hello!</div>`
-```
-
-It will even vendor prefix style properties that need it, like `transform`!
-
 ### Updating an Element
 
 When your element has changed, call it's `.update()` function to replace the element with a new one using DOM diffing:
 
 ```js
 var element = bel`<div>hello</div>`
+var morphdom = require('morphdom')
 
 // ... later ...
 
-element.update(bel`<div>changed!</div>`)
+morphdom(element, bel`<div>changed!</div>`)
 ```
 
 ### Data Down
@@ -86,7 +73,8 @@ var element = render('hello')
 
 // ... later ...
 
-element.update(render('changed!'))
+var morphdom = require('morphdom')
+morphdom(element, render('changed!'))
 ```
 
 ### Scaling
@@ -132,7 +120,7 @@ function render (bears, selectedBear) {
 
 // When a bear is selected, we update the element with the newly selected bear
 function selectBear (bear) {
-  element.update(render(bears, bear))
+  morphdom(element, render(bears, bear))
 }
 
 // This button doesn't need to know about the above code
@@ -167,7 +155,7 @@ var element = button('click me', function (name, item) {
 
 ```js
 var r = 50
-var svg = `<svg width="100" height="100" viewBox="0 0 100 100">
+var svg = bel`<svg width="100" height="100" viewBox="0 0 100 100">
   <circle r="${r}" cx="${r/2}" cy="${r/2}" fill="red" />
 </svg>`
 ```

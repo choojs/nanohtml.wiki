@@ -1,11 +1,9 @@
-[`bel`](https://npmjs.org/bel) is a module that takes the output from a [tagged template string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) and creates or updates (using DOM diffing) a DOM element tree.
+[`bel`](https://npmjs.org/bel) is a module that takes the output from a [tagged template string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) and creates a DOM element tree.
 
 `bel` relies on a few concepts and dependencies:
 
 - tagged template literals
 - hyperx
-- morphdom
-- dom-css
 
 ### Tagged template literals
 
@@ -138,30 +136,3 @@ Running the above sets `app` to an element with this HTML:
 ```
 
 The `id="bel-e0"` is there to track elements before/after DOM morphing happens, but there is [an open issue](https://github.com/shama/bel/issues/2) to figure out a better strategy.
-
-### morphdom
-
-`bel` lets you do two basic things, create an element and update it. When you create an element it simply creates a new DOM element tree using hyperx and its own custom `document.createElement` code.
-
-However, when you update an element using `element.update()` it actually uses a module called [`morphdom`](https://npmjs.org/morphdom) to transform the existing DOM tree to match the new DOM tree while minimizing the number of changes to the existing DOM tree. This is a really similar approach to what `react` and `virtual-dom` do, except `morphdom` does not use a virtual DOM, it simply uses the actual DOM.
-
-### dom-css
-
-For convenience if you set a `style` property on an element and pass it an Object it will get converted into CSS using [`dom-css`](https://npmjs.org/dom-css).
-
-For example:
-
-```js
-var css = {
-  backgroundColor: 'red',
-  transform: 'rotate(90deg)'
-}
-
-var element = bel`<div style=${css}>Hello!</div>`
-```
-
-Which creates HTML that looks like this:
-
-```
-<div id="bel-e0" style="transform: rotate(90deg); background-color: red;">Hello!</div>
-```

@@ -28,6 +28,7 @@ npm install on-load --save
 ```js
 var bel = require('bel')
 var onload = require('on-load')
+var morphdom = require('morphdom')
 
 var modal = render(true)
 
@@ -43,7 +44,7 @@ function render (opened) {
 }
 
 function clickedOutsideModal () {
-  modal.update(render(false))
+  morphdom.update(element, render(false))
 }
 ```
 

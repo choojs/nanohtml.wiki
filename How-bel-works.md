@@ -132,7 +132,5 @@ var app = bel`<div class="app">${nonBelElement} World</div>`
 Running the above sets `app` to an element with this HTML:
 
 ```
-<div class="app" id="bel-e0"><h3>Hello</h3> World</div>
+<div class="app"><h3>Hello</h3> World</div>
 ```
-
-The `id="bel-e0"` is there to track elements before/after DOM morphing happens, but there is [an open issue](https://github.com/shama/bel/issues/2) to figure out a better strategy.

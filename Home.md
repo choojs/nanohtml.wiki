@@ -1,4 +1,6 @@
-`bel` is a simple element creator. It returns pure DOM elements but still uses efficient DOM diffing to update.
+`bel` is a simple element creator. It returns pure DOM elements.
+
+If you are looking for a more higher level library, that will do DOM diffing with `bel`, check out [https://github.com/maxogden/yo-yo](https://github.com/maxogden/yo-yo).
 
 Because `bel` creates native DOM elements, they run standalone. No need to constantly update to keep in step with a framework or separate rendering library. Spend that time making each element do one thing better and better.
 

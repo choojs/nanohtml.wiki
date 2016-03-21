@@ -4,7 +4,7 @@ If you are looking for a more higher level library, that will do DOM diffing wit
 
 Because `bel` creates native DOM elements, they run standalone. No need to constantly update to keep in step with a framework or separate rendering library. Spend that time making each element do one thing better and better.
 
-> When compiling for production performance or when targeting older browsers, use [yo-yoify](https://github.com/shama/yo-yoify) to tranform your `bel` or `yo-yo` calls into raw document calls.
+**When compiling for production performance or when targeting older browsers, use [yo-yoify](https://github.com/shama/yo-yoify) to tranform your `bel` or `yo-yo` calls into raw document calls.**
 
 ### How bel works
 

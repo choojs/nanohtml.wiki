@@ -32,3 +32,19 @@ var body = bel`<div>
 console.log(body)
 // <div><h3>heading</h3><p><strong>hi!</strong></p></div>
 ```
+
+Be careful when using `innerHTML` that no unescaped user supplied data makes it way in, as that will make your code susceptible to XSS attacks:
+
+```js
+var userMessage = '<script>alert("whoops!")</script>'
+var content = bel`<p></p>`
+// Don't do this!
+content.innerHTML = 'The user said: ' + userMessage
+```
+
+Instead, make sure you escape any HTML in the `userMessage` before assigning to `innerHTML`:
+
+```js
+var sanitizeHTML = require('sanitize-html')
+content.innerHTML = 'The user said: ' + sanitizeHTML(userMessage)
+```

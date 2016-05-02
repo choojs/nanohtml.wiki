@@ -12,3 +12,4 @@ Here are some elements that have been created with `bel`:
 ### css modules
 
 * [button-styles](https://github.com/shama/button-styles)
+* [animate-styles](https://github.com/shama/animate-styles)

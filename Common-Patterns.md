@@ -19,28 +19,21 @@ module.exports = function (onsubmit) {
 
 ### On Load / Unload
 
-There are times you need to know when your element has been inserted or removed from the DOM. Such as when attaching outside event handlers. [on-load](https://github.com/shama/on-load) is a library to handle those events with HTML elements:
-
-```shell
-npm install on-load --save
-```
+There are times you need to know when your element has been inserted or removed from the DOM. Such as when attaching outside event handlers. The `onload` and `onunload` events are special events available to `bel` elements:
 
 ```js
 var bel = require('bel')
-var onload = require('on-load')
 var morphdom = require('morphdom')
 
 var modal = render(true)
 
 function render (opened) {
   if (!opened) return ''
-  var element = bel`<div class="modal">Hello!</div>`
-  onload(element, function () {
+  return bel`<div class="modal" onload=${function () {
     document.addEventListener('mousedown', clickedOutsideModal)
-  }, function () {
+  }} onunload=${function () {
     document.removeEventListener('mousedown', clickedOutsideModal)
-  }) 
-  return element
+  }}>Hello!</div>`
 }
 
 function clickedOutsideModal () {
